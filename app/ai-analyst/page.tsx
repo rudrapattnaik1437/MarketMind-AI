@@ -1,10 +1,5 @@
-import { ModulePlaceholder } from "@/components/dashboard/module-placeholder";
+import { AIAnalystClient } from "@/components/ai/ai-analyst-client";
 
 export default function AIAnalystPage() {
-  return (
-    <ModulePlaceholder
-      title="AI Analyst"
-      description="Gemini-powered equity research assistant for NSE & BSE companies."
-    />
-  );
+  return <AIAnalystClient />;
 }

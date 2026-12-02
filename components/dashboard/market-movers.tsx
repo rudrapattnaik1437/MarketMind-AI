@@ -10,7 +10,7 @@ import {
   formatINR,
   formatPercentChange,
 } from "@/lib/utils";
-import type { MarketMover } from "@/types/market";
+import type { DataFreshness, MarketMover } from "@/types/market";
 
 type SortKey = "symbol" | "price" | "changePercent" | "volume";
 type SortDir = "asc" | "desc";
@@ -19,6 +19,9 @@ interface MoversTableProps {
   title: string;
   variant: "gainers" | "losers";
   rows: MarketMover[];
+  supported: boolean;
+  unsupportedReason?: string;
+  freshness: DataFreshness;
   onSelectSymbol?: (symbol: string) => void;
 }
 
@@ -26,6 +29,9 @@ function MoversTable({
   title,
   variant,
   rows,
+  supported,
+  unsupportedReason,
+  freshness,
   onSelectSymbol,
 }: MoversTableProps) {
   const [sortKey, setSortKey] = useState<SortKey>("changePercent");
@@ -95,12 +101,17 @@ function MoversTable({
           )}
           <CardTitle className="text-base font-semibold">{title}</CardTitle>
         </div>
-        <Badge variant="outline" className="text-[10px] text-muted-foreground">
-          DEMO DATA
+        <Badge variant="outline" className="text-[10px] uppercase text-muted-foreground">
+          {freshness === "demo" ? "DEMO DATA" : freshness}
         </Badge>
       </CardHeader>
       <CardContent>
-        {sortedRows.length === 0 ? (
+        {!supported ? (
+          <div className="py-8 text-center text-xs text-muted-foreground">
+            {unsupportedReason ??
+              "Top gainers/losers feed is not supported by the active provider."}
+          </div>
+        ) : sortedRows.length === 0 ? (
           <div className="py-8 text-center text-sm text-muted-foreground">
             No market movers available.
           </div>
@@ -161,12 +172,18 @@ function MoversTable({
 interface MarketMoversProps {
   gainers: MarketMover[];
   losers: MarketMover[];
+  supported?: boolean;
+  unsupportedReason?: string;
+  freshness?: DataFreshness;
   onSelectSymbol?: (symbol: string) => void;
 }
 
 export function MarketMovers({
   gainers,
   losers,
+  supported = true,
+  unsupportedReason,
+  freshness = "demo",
   onSelectSymbol,
 }: MarketMoversProps) {
   return (
@@ -175,12 +192,18 @@ export function MarketMovers({
         title="Top Gainers"
         variant="gainers"
         rows={gainers}
+        supported={supported}
+        unsupportedReason={unsupportedReason}
+        freshness={freshness}
         onSelectSymbol={onSelectSymbol}
       />
       <MoversTable
         title="Top Losers"
         variant="losers"
         rows={losers}
+        supported={supported}
+        unsupportedReason={unsupportedReason}
+        freshness={freshness}
         onSelectSymbol={onSelectSymbol}
       />
     </section>

@@ -21,6 +21,8 @@ export const DEMO_INDICES: IndexSummary[] = [
     value: 24368.45,
     change: 184.2,
     changePercent: 0.76,
+    freshness: "demo",
+    updatedAt: "2026-12-02T09:45:00.000Z",
     isDemo: true,
   },
   {
@@ -30,6 +32,8 @@ export const DEMO_INDICES: IndexSummary[] = [
     value: 80142.9,
     change: 592.35,
     changePercent: 0.74,
+    freshness: "demo",
+    updatedAt: "2026-12-02T09:45:00.000Z",
     isDemo: true,
   },
   {
@@ -39,6 +43,8 @@ export const DEMO_INDICES: IndexSummary[] = [
     value: 52184.6,
     change: 412.8,
     changePercent: 0.8,
+    freshness: "demo",
+    updatedAt: "2026-12-02T09:45:00.000Z",
     isDemo: true,
   },
   {
@@ -48,6 +54,8 @@ export const DEMO_INDICES: IndexSummary[] = [
     value: 41890.15,
     change: -168.45,
     changePercent: -0.4,
+    freshness: "demo",
+    updatedAt: "2026-12-02T09:45:00.000Z",
     isDemo: true,
   },
 ];
